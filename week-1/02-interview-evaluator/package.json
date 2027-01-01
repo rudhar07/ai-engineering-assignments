@@ -1,0 +1,23 @@
+{
+  "name": "02-interview-evaluator",
+  "version": "1.0.0",
+  "description": "AI interview answer evaluator using LangChain and Gemini",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.7",
+    "@langchain/google-genai": "^2.3.12",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "^1.6.16"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}
