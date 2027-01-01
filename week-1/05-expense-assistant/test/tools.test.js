@@ -58,3 +58,13 @@ test("add_expense refuses to write without explicit authorization", async (t) =>
   assert.equal(allowed.added, true);
   assert.equal(allowed.newTotal, 13800);
 });
+
+import { toJsonSchema } from "@langchain/core/utils/json_schema";
+
+test("tool schemas avoid keywords Gemini rejects (exclusiveMinimum/Maximum)", () => {
+  const { tools } = toolsByName();
+  for (const t of Object.values(tools)) {
+    const json = JSON.stringify(toJsonSchema(t.schema));
+    assert.ok(!/exclusiveM(in|ax)imum/.test(json), t.name);
+  }
+});

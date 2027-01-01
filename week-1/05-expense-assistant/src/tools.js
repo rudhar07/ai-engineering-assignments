@@ -11,7 +11,8 @@ function logTool(name, input, output) {
   console.log(`[tool] ${name} input=${JSON.stringify(input)} -> ${JSON.stringify(output)}`);
 }
 
-const amount = z.number().finite().positive().max(10_000_000);
+// min(0.01) instead of positive(): Gemini rejects the exclusiveMinimum keyword that positive() produces.
+const amount = z.number().finite().min(0.01).max(10_000_000);
 
 // Tools read from the store each time, so they always see current data.
 export function createExpenseTools(store) {
