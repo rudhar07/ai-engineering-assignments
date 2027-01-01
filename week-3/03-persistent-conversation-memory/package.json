@@ -1,0 +1,27 @@
+{
+  "name": "week3-persistent-conversation-memory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Coding tutor API with MongoDB-backed conversation history",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "demo:records": "node scripts/demo-records.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@langchain/google-genai": "^2.3.12",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mongoose": "^8.9.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
+    "supertest": "^7.1.0"
+  }
+}

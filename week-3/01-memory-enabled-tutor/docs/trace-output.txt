@@ -1,0 +1,50 @@
+
+=== Stage 1: stateless ===
+> POST /api/tutor/chat chat-a: "My preferred language is JavaScript."
+  model call 1:
+    system    <tutor system prompt>
+    user      My preferred language is JavaScript.
+> POST /api/tutor/chat chat-b: "My preferred language is Python."
+  model call 2:
+    system    <tutor system prompt>
+    user      My preferred language is Python.
+> POST /api/tutor/chat chat-a: "Which language do I prefer?"
+  model call 3:
+    system    <tutor system prompt>
+    user      Which language do I prefer?
+
+=== Stage 2: one shared array (unsafe) ===
+> POST /api/tutor/chat chat-a: "My preferred language is JavaScript."
+  model call 1:
+    system    <tutor system prompt>
+    user      My preferred language is JavaScript.
+> POST /api/tutor/chat chat-b: "My preferred language is Python."
+  model call 2:
+    system    <tutor system prompt>
+    user      My preferred language is JavaScript.
+    assistant (fake reply 1)
+    user      My preferred language is Python.
+> POST /api/tutor/chat chat-a: "Which language do I prefer?"
+  model call 3:
+    system    <tutor system prompt>
+    user      My preferred language is JavaScript.
+    assistant (fake reply 1)
+    user      My preferred language is Python.
+    assistant (fake reply 2)
+    user      Which language do I prefer?
+
+=== Stage 3: Map keyed by conversationId ===
+> POST /api/tutor/chat chat-a: "My preferred language is JavaScript."
+  model call 1:
+    system    <tutor system prompt>
+    user      My preferred language is JavaScript.
+> POST /api/tutor/chat chat-b: "My preferred language is Python."
+  model call 2:
+    system    <tutor system prompt>
+    user      My preferred language is Python.
+> POST /api/tutor/chat chat-a: "Which language do I prefer?"
+  model call 3:
+    system    <tutor system prompt>
+    user      My preferred language is JavaScript.
+    assistant (fake reply 1)
+    user      Which language do I prefer?

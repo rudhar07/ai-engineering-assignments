@@ -1,0 +1,141 @@
+
+db.conversations
+[
+  {
+    "_id": "chat-js",
+    "__v": 0,
+    "createdAt": "2027-01-01T14:15:44.439Z",
+    "title": "My preferred language is JavaScript. What is a closure?",
+    "updatedAt": "2027-01-01T14:15:44.516Z"
+  },
+  {
+    "_id": "chat-py",
+    "__v": 0,
+    "createdAt": "2027-01-01T14:15:44.513Z",
+    "title": "My preferred language is Python. What is a list comprehension?",
+    "updatedAt": "2027-01-01T14:15:44.513Z"
+  }
+]
+
+db.messages
+[
+  {
+    "_id": "6b37b5106cf8168433c52f73",
+    "conversationId": "chat-js",
+    "role": "user",
+    "content": "My preferred language is JavaScript. What is a closure?",
+    "__v": 0,
+    "createdAt": "2027-01-01T14:15:44.506Z",
+    "updatedAt": "2027-01-01T14:15:44.506Z"
+  },
+  {
+    "_id": "6b37b5106cf8168433c52f74",
+    "conversationId": "chat-js",
+    "role": "assistant",
+    "content": "(fake reply 1)",
+    "__v": 0,
+    "createdAt": "2027-01-01T14:15:44.507Z",
+    "updatedAt": "2027-01-01T14:15:44.507Z"
+  },
+  {
+    "_id": "6b37b5106cf8168433c52f78",
+    "conversationId": "chat-py",
+    "role": "user",
+    "content": "My preferred language is Python. What is a list comprehension?",
+    "__v": 0,
+    "createdAt": "2027-01-01T14:15:44.514Z",
+    "updatedAt": "2027-01-01T14:15:44.514Z"
+  },
+  {
+    "_id": "6b37b5106cf8168433c52f79",
+    "conversationId": "chat-py",
+    "role": "assistant",
+    "content": "(fake reply 2)",
+    "__v": 0,
+    "createdAt": "2027-01-01T14:15:44.514Z",
+    "updatedAt": "2027-01-01T14:15:44.514Z"
+  },
+  {
+    "_id": "6b37b5106cf8168433c52f7d",
+    "conversationId": "chat-js",
+    "role": "user",
+    "content": "Simplify the previous example.",
+    "__v": 0,
+    "createdAt": "2027-01-01T14:15:44.517Z",
+    "updatedAt": "2027-01-01T14:15:44.517Z"
+  },
+  {
+    "_id": "6b37b5106cf8168433c52f7e",
+    "conversationId": "chat-js",
+    "role": "assistant",
+    "content": "(fake reply 3)",
+    "__v": 0,
+    "createdAt": "2027-01-01T14:15:44.517Z",
+    "updatedAt": "2027-01-01T14:15:44.517Z"
+  }
+]
+
+GET /api/conversations
+[
+  {
+    "id": "chat-js",
+    "title": "My preferred language is JavaScript. What is a closure?",
+    "updatedAt": "2027-01-01T14:15:44.516Z"
+  },
+  {
+    "id": "chat-py",
+    "title": "My preferred language is Python. What is a list comprehension?",
+    "updatedAt": "2027-01-01T14:15:44.513Z"
+  }
+]
+
+GET /api/conversations/chat-js/messages
+{
+  "conversationId": "chat-js",
+  "messages": [
+    {
+      "role": "user",
+      "content": "My preferred language is JavaScript. What is a closure?"
+    },
+    {
+      "role": "assistant",
+      "content": "(fake reply 1)"
+    },
+    {
+      "role": "user",
+      "content": "Simplify the previous example."
+    },
+    {
+      "role": "assistant",
+      "content": "(fake reply 3)"
+    }
+  ]
+}
+
+Model input for the next chat-js turn
+[
+  {
+    "role": "system",
+    "content": "<tutor system prompt>"
+  },
+  {
+    "role": "user",
+    "content": "My preferred language is JavaScript. What is a closure?"
+  },
+  {
+    "role": "assistant",
+    "content": "(fake reply 1)"
+  },
+  {
+    "role": "user",
+    "content": "Simplify the previous example."
+  },
+  {
+    "role": "assistant",
+    "content": "(fake reply 3)"
+  },
+  {
+    "role": "user",
+    "content": "Now show it with an arrow function."
+  }
+]
