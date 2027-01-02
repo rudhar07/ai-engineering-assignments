@@ -1,0 +1,36 @@
+
+> week3-memory-enabled-tutor@1.0.0 test
+> node --test test/*.test.js
+
+✔ unseen conversation IDs have an empty history (0.439583ms)
+✔ saveTurn stores the user and assistant messages in order (0.094708ms)
+✔ getHistory returns a copy, not the stored array (0.044875ms)
+✔ clear removes one conversation and leaves the others (0.036959ms)
+✔ stateless stage: the model only ever sees system + current question (13.192083ms)
+✔ single array stage: history leaks between conversation IDs (1.949958ms)
+✔ single array stage: clearing one chat wipes every chat (2.148459ms)
+✔ map stage fixes the leak from the array stage (2.163458ms)
+✔ createMemory rejects unknown modes (0.389042ms)
+✔ first turn: system prompt first and separate, then the question (12.242584ms)
+✔ follow-up includes earlier user and assistant turns in order, current question once (2.939334ms)
+✔ prompt is trimmed before it is sent and stored (0.991ms)
+✔ acceptance: chat A recalls JavaScript, chat B recalls Python (3.415208ms)
+✔ clearing chat A returns 204, empties A and leaves B untouched (4.1375ms)
+✔ clearing an unknown ID still returns 204 (0.622917ms)
+✔ invalid conversation IDs and prompts return 400 without calling the model (4.305417ms)
+✔ invalid ID on the clear endpoint returns 400 (0.504708ms)
+✔ malformed JSON returns 400 (0.781459ms)
+Model error: Error
+✔ model failure returns 502 and keeps the successful history unchanged (1.390167ms)
+Model error: Error
+✔ thrown provider error returns 502 and stores nothing for a new ID (0.612417ms)
+✔ empty or whitespace model answer returns 502 and stores nothing (0.952375ms)
+✔ restart: a new app with a new Map has no history (0.857084ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.227833

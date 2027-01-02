@@ -112,6 +112,8 @@ Synthetic script: chat-a says "My preferred language is JavaScript.", chat-b say
 
 `npm test` runs 22 tests with Node's built-in test runner and supertest. The model is a fake (`test/helpers/fakeModel.js`) that records a copy of every message list it receives, so the tests check exactly what Gemini would have been sent. No network or key is used.
 
+Saved evidence: [`docs/test-output.txt`](docs/test-output.txt) is the full `npm test` output. These are offline tests with a fake model; they are not live Gemini responses.
+
 | File | What it covers |
 | --- | --- |
 | `test/mapMemory.test.js` | Map service on its own: unseen IDs, order, copies, clearing one ID |

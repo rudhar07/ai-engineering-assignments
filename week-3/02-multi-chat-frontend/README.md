@@ -89,6 +89,8 @@ The browser only ever sends `{ conversationId, prompt }`. It does not send the t
 | `test/api.test.js` (4) | only `{ conversationId, prompt }` is sent; 502 becomes an error with the server message; non-JSON errors and network failures; empty answer or mismatched ID is not treated as success |
 | `test/uiFlow.test.js` (2) | runs the reducer + `sendChat` against the real Express app over HTTP with a fake model: two UUID chats, follow-ups on A reuse A's ID and history, B's request contains no A messages; a backend 502 shows an error and no fake reply |
 
+Saved evidence: [`docs/test-output.txt`](docs/test-output.txt) is the full `npm test` output. These are offline tests with a fake model; they are not live Gemini responses.
+
 `npm run build` compiles the React app with Vite.
 
 The React component itself is not rendered in the tests (no jsdom or testing library). The logic it relies on is in `chatState.js` and `api.js`, which are tested.

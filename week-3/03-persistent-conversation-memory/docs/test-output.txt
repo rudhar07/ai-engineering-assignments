@@ -1,0 +1,36 @@
+
+> week3-persistent-conversation-memory@1.0.0 test
+> node --test --test-concurrency=1 test/*.test.js
+
+✔ fresh ID, first turn: one conversation and two messages (737.288333ms)
+✔ second turn: same metadata and title, four messages, history sent in order (13.312166ms)
+✔ title is the first prompt cut to 100 characters (3.793792ms)
+✔ different IDs are isolated (12.400209ms)
+✔ invalid ID or prompt returns 400 and writes nothing (5.194459ms)
+Model error: Error
+Model error: Error
+✔ provider failure returns 502 and writes no new turn (6.39875ms)
+✔ empty model answer returns 502 and writes nothing (2.048334ms)
+✔ GET /api/conversations lists id, title, updatedAt, latest activity first (448.675458ms)
+✔ GET /api/conversations returns [] when empty (2.189875ms)
+✔ GET messages returns ordered role/content pairs for one conversation (9.231708ms)
+✔ GET messages: unknown ID is 404, invalid ID is 400 (2.602458ms)
+✔ equal createdAt values are ordered by _id (1.262792ms)
+✔ message index on conversationId, createdAt, _id exists (0.798375ms)
+✔ history survives a backend restart (new app, new connection, same database) (438.6615ms)
+Database read error: Error
+Database read error: Error
+Database read error: Error
+Database write error: Error
+✔ failed database reads and writes return 500, not success (3.543542ms)
+Database read error: MongoServerSelectionError
+Database read error: MongoServerSelectionError
+✔ database actually down: chat and history routes answer 500 (3106.355916ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5638.762541

@@ -1,0 +1,28 @@
+
+> week3-multi-chat-frontend@1.0.0 test
+> node --test test/*.test.js
+
+✔ sends only conversationId and prompt to /api/tutor/chat (0.525833ms)
+✔ 502 from the backend becomes an error with the server message (0.149834ms)
+✔ non-JSON error bodies and network failures are reported (0.065125ms)
+✔ empty answer or wrong conversationId is not treated as success (0.046291ms)
+✔ initial state has one empty active chat (0.503375ms)
+✔ new chat gets its own ID, an empty transcript and becomes active (0.153125ms)
+✔ switching back restores the right transcript (0.049083ms)
+✔ title comes from the first message only (0.04275ms)
+✔ empty or whitespace input is ignored (0.02975ms)
+✔ switching, new chat and a second send are blocked while a reply is pending (0.038625ms)
+✔ a reply is stored in the chat that sent it, using the captured ID (0.036917ms)
+✔ failed request shows an error and no assistant message (0.066792ms)
+✔ switching chats clears the old error (0.428333ms)
+✔ UUIDs pass backend validation; two chats stay isolated end to end (23.39475ms)
+Model error: Error
+✔ backend 502 shows an error and adds no assistant message (2.583458ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.5505

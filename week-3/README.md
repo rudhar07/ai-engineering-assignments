@@ -29,7 +29,7 @@ For 02, run `npm run server` and `npm run dev` in two terminals, and `npm run bu
 | 02 | 15 (reducer, API helper, UI flow over HTTP) | `npm run build` (Vite) |
 | 03 | 16 (node:test + supertest + mongodb-memory-server) | `npm run demo:records` prints synthetic DB records |
 
-All tests use a fake model that records the messages it is given. Nothing here has been run against the real Gemini API yet; each README lists the Postman/browser scenarios to record once a key is added.
+All tests use a fake model that records the messages it is given. Each folder keeps the full output of its last `npm test` run in `docs/test-output.txt` (offline, not live Gemini responses). Nothing here has been run against the real Gemini API yet; each README lists the Postman/browser scenarios to record once a key is added.
 
 ## Common limits
 

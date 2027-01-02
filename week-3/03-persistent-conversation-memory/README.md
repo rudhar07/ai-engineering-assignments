@@ -148,6 +148,8 @@ Storing messages in MongoDB does not give the model memory by itself. Memory onl
 
 `npm test` runs 16 tests. Each test file starts its own in-memory MongoDB with mongodb-memory-server and uses the fake model from `test/helpers/fakeModel.js`, which records every message list it receives.
 
+Saved evidence: [`docs/test-output.txt`](docs/test-output.txt) is the full `npm test` output. These are offline tests with a fake model; they are not live Gemini responses.
+
 | File | Tests |
 | --- | --- |
 | `test/chat.test.js` (7) | fresh ID gives 1 conversation + 2 messages and the right model input; second turn keeps the same conversation, title and createdAt, bumps updatedAt, has 4 messages and sends history in order with the current question once; title cut to 100 chars; different IDs isolated; 400 cases write nothing; provider failure 502 writes nothing; empty answer 502 writes nothing |
