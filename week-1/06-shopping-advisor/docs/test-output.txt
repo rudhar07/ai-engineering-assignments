@@ -1,0 +1,38 @@
+
+> 06-shopping-advisor@1.0.0 test
+> node --test test/*.test.js
+
+✔ 200: internal price lookup uses the store tool and no web search (25.070333ms)
+✔ 200: recommendation flow filters in JS and exposes stock to the model (3.575416ms)
+✔ 200: comparison uses the store tool and Tavily, with real links kept (2.71525ms)
+✔ 200: a link the search never returned is flagged (2.28525ms)
+✔ 200: bundle request runs several lookups and the bundle calculator (3.036959ms)
+✔ 200: general question is answered directly without tools (1.368625ms)
+✔ 400: invalid prompt never reaches the agent (2.465ms)
+Agent run failed: rate limited
+✔ 502: agent throws (0.7135ms)
+Agent returned no final answer
+✔ 502: run ending on a tool call is never returned to the client (0.694083ms)
+✔ search_product logic: exact, case-insensitive and partial names (0.461917ms)
+✔ search_product logic: unknown and ambiguous names (0.272625ms)
+✔ check_stock logic: zero stock is not available (0.069791ms)
+✔ parseRamGB handles strings and missing values (0.084375ms)
+✔ filter: laptops <= 60000 gives Lenovo, ASUS and Dell with stock info (maxPrice inclusive) (0.129083ms)
+✔ filter: 16GB within 60000 gives ASUS (in stock) and Dell (out of stock) (0.354125ms)
+✔ filter: accessories without RAM never match a RAM filter; unknown category (0.064917ms)
+✔ bonus bundle: laptop + mouse + keyboard vs a 60000 budget (0.110583ms)
+✔ catalogue is not mutated by any lookup (0.067ms)
+✔ createChatModel returns ChatGoogle configured from env (0.55475ms)
+✔ createAgent + ChatGoogle.bindTools sends the real tools without exclusiveMinimum/Maximum (21.963583ms)
+✔ each custom tool returns JSON and logs its execution (4.4865ms)
+✔ Zod rejects invalid tool arguments (0.80475ms)
+✔ Tavily wrapper logs queries and reports failures instead of throwing (0.386917ms)
+✔ tool schemas avoid keywords Gemini rejects (exclusiveMinimum/Maximum) (1.383584ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 362.212791

@@ -1,0 +1,29 @@
+
+> 01-customer-support@1.0.0 test
+> node --test test/*.test.js
+
+✔ 200: returns only the generated text in the response field (11.0905ms)
+✔ 200: prompt carries policy, tone, name and complaint in labelled sections (1.128042ms)
+✔ 400: empty complaint never reaches the model (0.944459ms)
+✔ 400: unsupported tone is rejected (0.878416ms)
+✔ 400: missing and non-string fields are all reported (0.835125ms)
+✔ 400: malformed JSON body (0.918291ms)
+Gemini call failed: network down
+✔ 502: upstream Gemini failure returns a generic error (0.727666ms)
+Gemini returned an empty answer
+✔ 502: empty model answer is treated as a failure (1.175334ms)
+Gemini returned an empty answer
+✔ 502: missing text field in SDK result (0.865584ms)
+✔ createGeminiClient reads GEMINI_API_KEY and GEMINI_MODEL and passes the key explicitly (0.75125ms)
+✔ valid request is trimmed and tone is normalised (0.573084ms)
+✔ non-object bodies are rejected (0.064458ms)
+✔ overly long complaint is rejected (0.0755ms)
+✔ complaint text stays inside the delimited data block (0.051625ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.495458

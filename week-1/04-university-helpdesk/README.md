@@ -12,7 +12,7 @@ cp .env.example .env
 
 | Variable | Purpose |
 | --- | --- |
-| `GOOGLE_API_KEY` | Gemini API key |
+| `GEMINI_API_KEY` | Gemini API key |
 | `GEMINI_MODEL` | Model id, e.g. `gemini-3.5-flash-lite` |
 | `PORT` | Optional, defaults to 3004 |
 
@@ -35,13 +35,14 @@ src/
   extract.js      final AI message extraction
   chatService.js  agent.invoke + empty answer check
   validate.js     prompt validation
-  llm.js          ChatGoogleGenerativeAI from env
+  llm.js          ChatGoogle from env
   app.js          createApp({ agent })
   server.js       loads .env and listens
 test/
   scriptedModel.js  fake chat model that replays AIMessages
   tools.test.js     lookup + tool unit tests
   app.test.js       endpoint tests through the real agent loop
+  chatGoogle.test.js real ChatGoogle + createAgent with a stubbed fetch (no network)
 ```
 
 ## Tool
@@ -50,7 +51,7 @@ test/
 | --- | --- | --- |
 | `get_university_information` | `{ "topic": string }` (trimmed, 1 to 50 chars) | `{"found":true,"topic":"fees","information":"..."}` or `{"found":false,"topic":"hostel wifi","message":"...","availableTopics":[...]}` |
 
-Topic matching is case-insensitive, ignores extra spaces and accepts a few aliases (`exams` -> `examination`, `late submission` -> `assignments`, `library hours` -> `library`). Aliases only point at existing records.
+Topic matching is case-insensitive, ignores punctuation and extra spaces and accepts a few aliases (`exams` -> `examination`, `late submission` -> `assignments`, `library hours` -> `library`). It also accepts paraphrases the model may send: the input matches when it contains a topic name or alias as whole words (`attendance policy`, `scholarship eligibility`, `fee payment deadline`, `end-term examination`), or when an input of 4+ letters is part of an alias (`end term`). The longest matching term wins. Unrelated input (`hostel wifi`, `canteen menu`) still returns the not-found result. Aliases only point at existing records.
 
 The system prompt names the available topics but does not contain any of the policy text, so the agent has to call the tool. Changing `data.js` changes the answers without touching the prompt.
 
@@ -76,7 +77,9 @@ Errors:
 
 | Status | When | Body |
 | --- | --- | --- |
-| 400 | missing/blank/non-string/too long prompt, invalid JSON | `{"error":"prompt must be a non-empty string"}` |
+| 400 | missing/blank/non-string prompt | `{"error":"prompt must be a non-empty string"}` |
+| 400 | prompt over 1000 characters | `{"error":"prompt must be at most 1000 characters"}` |
+| 400 | body is not valid JSON | `{"error":"Request body must be valid JSON"}` |
 | 502 | agent throws or ends without a final text answer | `{"error":"AI service failed to answer"}` |
 
 ## What the LLM does vs what the code enforces
@@ -95,7 +98,9 @@ LLM (agent):
 
 ## Test plan
 
-Automated (`npm test`): 16 tests. Tool tests cover existing/unknown topics, case and alias handling, invalid argument types rejected by Zod, logging, and that the prompt does not leak the policies. Endpoint tests run the real agent loop with a scripted model: single lookup, two lookups in one turn, not-found, 400 cases, malformed JSON and two 502 cases. They also check that no tool traffic appears in the response body.
+Automated (`npm test`): 20 tests. Tool tests cover existing/unknown topics, case and alias handling, paraphrases such as `attendance policy` or `end-term examination`, unrelated input still being not-found, invalid argument types rejected by Zod, logging, and that the prompt does not leak the policies. Endpoint tests run the real agent loop with a scripted model: single lookup, two lookups in one turn, not-found, 400 cases, malformed JSON and two 502 cases. They also check that no tool traffic appears in the response body. `chatGoogle.test.js` builds the real `ChatGoogle` model with a dummy key, runs `createAgent` with `fetch` stubbed, and checks the request that would go to Gemini contains the tool declaration and no `exclusiveMinimum`/`exclusiveMaximum`.
+
+Saved evidence: [`docs/test-output.txt`](docs/test-output.txt) is the full `npm test` output. These are offline tests with a fake model; they are not live Gemini responses.
 
 Terminal logs during a live run look like:
 

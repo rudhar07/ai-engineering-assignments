@@ -22,6 +22,33 @@ test("lookup maps common aliases to existing topics", () => {
   assert.equal(getUniversityInformation("late submission").topic, "assignments");
 });
 
+test("lookup tolerates paraphrases the model may send", () => {
+  const cases = {
+    "attendance policy": "attendance",
+    "Minimum Attendance Requirement": "attendance",
+    "scholarship eligibility": "scholarship",
+    "Merit scholarship criteria for students": "scholarship",
+    "fee payment deadline": "fees",
+    "FEES?": "fees",
+    "end-term examination": "examination",
+    "End Term Exam Schedule": "examination",
+    "library opening hours": "library",
+    "assignment late submission penalty": "assignments",
+    "end term": "examination",
+  };
+  for (const [input, topic] of Object.entries(cases)) {
+    const result = getUniversityInformation(input);
+    assert.equal(result.found, true, input);
+    assert.equal(result.topic, topic, input);
+  }
+});
+
+test("paraphrase matching still rejects unrelated input", () => {
+  for (const input of ["hostel wifi", "canteen menu", "example", "placement statistics", "transport bus routes", "", "   ", "!!!"]) {
+    assert.equal(getUniversityInformation(input).found, false, JSON.stringify(input));
+  }
+});
+
 test("unknown topic returns a not-found result with the available topics", () => {
   const result = getUniversityInformation("hostel wifi");
   assert.equal(result.found, false);

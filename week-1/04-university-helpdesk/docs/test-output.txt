@@ -1,0 +1,34 @@
+
+> 04-university-helpdesk@1.0.0 test
+> node --test test/*.test.js
+
+✔ 200: attendance question runs the tool and returns only the final answer (23.593542ms)
+✔ 200: multi-topic question triggers one tool call per topic (3.524125ms)
+✔ 200: missing information is reported by the tool as not found (2.4825ms)
+✔ 400: blank or missing prompt never reaches the agent (2.76825ms)
+✔ 400: malformed JSON (1.0575ms)
+Agent run failed: API key not valid
+✔ 502: agent throws (1.025542ms)
+Agent returned no final answer
+✔ 502: empty final answer after a tool call (1.944333ms)
+✔ createChatModel returns ChatGoogle configured from env (0.542666ms)
+✔ createAgent + ChatGoogle.bindTools sends the real tools without exclusiveMinimum/Maximum (20.48875ms)
+✔ lookup finds an existing topic (0.591292ms)
+✔ lookup ignores case and extra spaces (0.088167ms)
+✔ lookup maps common aliases to existing topics (0.07325ms)
+✔ lookup tolerates paraphrases the model may send (0.177541ms)
+✔ paraphrase matching still rejects unrelated input (0.093041ms)
+✔ unknown topic returns a not-found result with the available topics (0.045208ms)
+✔ lookup reads whatever data it is given (no answers hardcoded) (0.023292ms)
+✔ tool.invoke returns JSON and logs the execution (3.052625ms)
+✔ tool.invoke with an unknown topic gives the not-found result (0.186416ms)
+✔ tool.invoke rejects invalid argument types (Zod) (0.472625ms)
+✔ system prompt lists topics but does not contain the policy text (0.052833ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.420583

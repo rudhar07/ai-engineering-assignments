@@ -14,7 +14,7 @@ Fill in `.env`:
 
 | Variable | Purpose |
 | --- | --- |
-| `GOOGLE_API_KEY` | Your Gemini API key (never commit it) |
+| `GEMINI_API_KEY` | Your Gemini API key (never commit it) |
 | `GEMINI_MODEL` | Model id to use, e.g. `gemini-3.5-flash-lite` |
 | `PORT` | Optional, defaults to 3001 |
 
@@ -40,6 +40,7 @@ src/
 test/
   app.test.js        endpoint tests with a fake client
   validate.test.js   validation and prompt unit tests
+  gemini.test.js     client config: GEMINI_API_KEY / GEMINI_MODEL checks
 ```
 
 ## Endpoint
@@ -72,7 +73,8 @@ Errors:
 
 | Status | When | Body |
 | --- | --- | --- |
-| 400 | missing/blank/non-string field, unsupported tone, invalid JSON | `{"error":"Invalid request","details":["tone must be one of: ..."]}` |
+| 400 | missing/blank/non-string field, unsupported tone | `{"error":"Invalid request","details":["tone must be one of: ..."]}` |
+| 400 | body is not valid JSON | `{"error":"Request body must be valid JSON"}` |
 | 502 | Gemini call throws or returns empty text | `{"error":"AI service failed to generate a reply"}` |
 
 There is also `GET /health` returning `{"status":"ok"}`.
@@ -95,7 +97,9 @@ The policy facts stay the same across tones; only the wording changes.
 
 ## Test plan
 
-Automated (`npm test`, no API key needed): 13 tests covering the 200 response shape, prompt sections, 400 for blank complaint / bad tone / missing fields / bad JSON, and 502 for a thrown error, empty text and a missing text field. The 400 tests also assert the fake model was never called.
+Automated (`npm test`, no API key needed): 14 tests covering the 200 response shape, prompt sections, 400 for blank complaint / bad tone / missing fields / bad JSON, and 502 for a thrown error, empty text and a missing text field. The 400 tests also assert the fake model was never called. One config test checks that the client needs `GEMINI_API_KEY` and `GEMINI_MODEL` and gets the key passed explicitly.
+
+Saved evidence: [`docs/test-output.txt`](docs/test-output.txt) is the full `npm test` output. These are offline tests with a fake model; they are not live Gemini responses.
 
 Live acceptance tests (run with a real key; screenshots and terminal output to be added after running them):
 

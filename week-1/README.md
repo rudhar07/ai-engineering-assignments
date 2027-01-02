@@ -4,19 +4,19 @@ Six separate Express backends. Each folder has its own `package.json`, `.env.exa
 
 | # | Assignment | Main concept | Endpoint | Port | Tests |
 | --- | --- | --- | --- | --- | ---: |
-| 01 | [Customer Support Assistant](01-customer-support/README.md) | Gemini SDK (`@google/genai`) | `POST /support/reply` | 3001 | 13 |
-| 02 | [Interview Feedback System](02-interview-evaluator/README.md) | LangChain `llm.invoke()` | `POST /interview/evaluate` | 3002 | 12 |
-| 03 | [Career Research Assistant](03-career-research/README.md) | `createAgent` + Tavily | `POST /career/analyze` | 3003 | 17 |
-| 04 | [University Helpdesk Agent](04-university-helpdesk/README.md) | One custom tool | `POST /helpdesk/chat` | 3004 | 16 |
-| 05 | [Smart Expense Assistant](05-expense-assistant/README.md) | Four custom tools (+ bonus add_expense) | `POST /expenses/chat` | 3005 | 19 |
-| 06 | [Shopping Advisor](06-shopping-advisor/README.md) | Custom tools + Tavily (+ bonus bundle tool) | `POST /shopping/chat` | 3006 | 22 |
+| 01 | [Customer Support Assistant](01-customer-support/README.md) | Gemini SDK (`@google/genai`) | `POST /support/reply` | 3001 | 14 |
+| 02 | [Interview Feedback System](02-interview-evaluator/README.md) | LangChain `llm.invoke()` | `POST /interview/evaluate` | 3002 | 13 |
+| 03 | [Career Research Assistant](03-career-research/README.md) | `createAgent` + Tavily | `POST /career/analyze` | 3003 | 20 |
+| 04 | [University Helpdesk Agent](04-university-helpdesk/README.md) | One custom tool | `POST /helpdesk/chat` | 3004 | 20 |
+| 05 | [Smart Expense Assistant](05-expense-assistant/README.md) | Four custom tools (+ bonus add_expense) | `POST /expenses/chat` | 3005 | 21 |
+| 06 | [Shopping Advisor](06-shopping-advisor/README.md) | Custom tools + Tavily (+ bonus bundle tool) | `POST /shopping/chat` | 3006 | 24 |
 
 ## Running one
 
 ```bash
 cd week-1/04-university-helpdesk
 npm install
-cp .env.example .env    # add GOOGLE_API_KEY, GEMINI_MODEL (and TAVILY_API_KEY for 03 and 06)
+cp .env.example .env    # add GEMINI_API_KEY, GEMINI_MODEL (and TAVILY_API_KEY for 03 and 06)
 npm test                # runs offline, no keys needed
 npm start
 ```
@@ -31,8 +31,8 @@ npm start
 
 ## Common stack
 
-Node.js (ES modules), Express 5, dotenv, `@google/genai`, `langchain` (`createAgent`, `tool`), `@langchain/google-genai`, `@langchain/tavily`, Zod. Tests use `node:test` and supertest.
+Node.js (ES modules), Express 5, dotenv, `@google/genai`, `langchain` (`createAgent`, `tool`), `@langchain/google`, `@langchain/tavily`, Zod. Tests use `node:test` and supertest.
 
 ## Live testing
 
-The automated tests do not call Gemini or Tavily. Each assignment README lists the exact curl commands for the live acceptance tests. Screenshots of responses and terminal logs showing tool execution are to be added after running those commands with real keys.
+The automated tests do not call Gemini or Tavily. Each folder has `docs/test-output.txt` with the full `npm test` output (offline tests with a fake model, not live Gemini responses). Each assignment README lists the exact curl commands for the live acceptance tests. Screenshots of responses and terminal logs showing tool execution are to be added after running those commands with real keys.

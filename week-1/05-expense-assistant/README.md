@@ -12,7 +12,7 @@ cp .env.example .env
 
 | Variable | Purpose |
 | --- | --- |
-| `GOOGLE_API_KEY` | Gemini API key |
+| `GEMINI_API_KEY` | Gemini API key |
 | `GEMINI_MODEL` | Model id, e.g. `gemini-3.5-flash-lite` |
 | `PORT` | Optional, defaults to 3005 |
 
@@ -35,7 +35,7 @@ src/
   extract.js      final AI message extraction
   chatService.js  agent.invoke (passes allowChanges as config) + empty answer check
   validate.js     request validation
-  llm.js          ChatGoogleGenerativeAI from env
+  llm.js          ChatGoogle from env
   app.js          createApp({ agent })
   server.js       loads .env and listens
 test/
@@ -43,6 +43,7 @@ test/
   expenses.test.js  business logic against the reference table
   tools.test.js     tool invoke, logging, Zod validation, authorization
   app.test.js       endpoint tests through the real agent loop
+  chatGoogle.test.js real ChatGoogle + createAgent with a stubbed fetch (no network)
 ```
 
 ## Tools
@@ -88,7 +89,10 @@ Errors:
 
 | Status | When | Body |
 | --- | --- | --- |
-| 400 | missing/blank/non-string prompt, non-boolean allowChanges, invalid JSON | `{"error":"prompt must be a non-empty string"}` |
+| 400 | missing/blank/non-string prompt | `{"error":"prompt must be a non-empty string"}` |
+| 400 | prompt over 1000 characters | `{"error":"prompt must be at most 1000 characters"}` |
+| 400 | `allowChanges` present but not a boolean | `{"error":"allowChanges must be a boolean if provided"}` |
+| 400 | body is not valid JSON | `{"error":"Request body must be valid JSON"}` |
 | 502 | agent throws or ends without a final text answer | `{"error":"AI service failed to answer"}` |
 
 ## What the LLM does vs what the code enforces
@@ -118,7 +122,9 @@ LLM (agent):
 
 ## Test plan
 
-Automated (`npm test`): 19 tests. Business logic tests check every reference value, the 8,000 purchase case, unknown category, empty data, exceeded budget and no mutation. Tool tests check outputs, logging, Zod rejections, the authorization rule, and that no tool schema uses `exclusiveMinimum` (Gemini rejects it, so amounts use `min(0.01)` instead of `positive()`). Endpoint tests run the real agent loop with a scripted model: a combined two-tool question, proposed purchase, unknown category, the bonus write with and without `allowChanges`, 400 cases and two 502 cases.
+Automated (`npm test`): 21 tests. Business logic tests check every reference value, the 8,000 purchase case, unknown category, empty data, exceeded budget and no mutation. Tool tests check outputs, logging, Zod rejections, the authorization rule, and that no tool schema uses `exclusiveMinimum` (Gemini rejects it, so amounts use `min(0.01)` instead of `positive()`). Endpoint tests run the real agent loop with a scripted model: a combined two-tool question, proposed purchase, unknown category, the bonus write with and without `allowChanges`, 400 cases and two 502 cases. `chatGoogle.test.js` builds the real `ChatGoogle` model with a dummy key, runs `createAgent` with `fetch` stubbed, and checks the request that would go to Gemini contains all five tool declarations and no `exclusiveMinimum`/`exclusiveMaximum`.
+
+Saved evidence: [`docs/test-output.txt`](docs/test-output.txt) is the full `npm test` output. These are offline tests with a fake model; they are not live Gemini responses.
 
 Terminal logs during a live run look like:
 

@@ -1,0 +1,35 @@
+
+> 03-career-research@1.0.0 test
+> node --test test/*.test.js
+
+✔ 200: agent searches, tool is logged and only the final text is returned (24.845834ms)
+✔ 200: profile is sent as data with the requested roadmap length (bonus weeksAvailable) (3.344875ms)
+✔ 200: search failure is disclosed, not hidden (2.4615ms)
+✔ 200: answer without any search gets a disclosure note (1.483042ms)
+✔ 200: links that were not in the search results are flagged (2.278792ms)
+✔ 400: missing target role never invokes the agent (0.836458ms)
+✔ 400: currentSkills must be an array of strings (1.65725ms)
+Agent run failed: 503 from Gemini
+✔ 502: agent run throws (e.g. Gemini down) (0.95ms)
+Agent returned no final answer
+✔ 502: empty final answer (2.257958ms)
+Agent returned no final answer
+✔ 502: run that ends on a tool call or tool result is not returned (0.761667ms)
+✔ createChatModel returns ChatGoogle configured from env (0.638291ms)
+✔ createAgent + ChatGoogle.bindTools sends the real tools without exclusiveMinimum/Maximum (21.790625ms)
+✔ validation accepts an empty skills array and defaults to 4 weeks (0.601042ms)
+✔ system prompt says an empty currentSkills array means a beginner (0.06425ms)
+✔ validation trims and de-duplicates skills (0.072791ms)
+✔ extractFinalText returns the last AI text and ignores tool traffic (0.174792ms)
+✔ search tool returns compact results and logs the query (3.445834ms)
+✔ search tool turns a thrown error into a failed result (0.217083ms)
+✔ search tool rejects invalid input through its Zod schema (0.3435ms)
+✔ summariseSearches and evidence notes (0.186625ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 361.135958

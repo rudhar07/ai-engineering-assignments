@@ -8,7 +8,8 @@ How to work:
    the experience level and location (for example "backend developer fresher jobs India requirements").
    Run 2 or 3 focused searches if needed (skills, tools, typical interview topics).
 2. Identify skills that appear repeatedly across the results. A handful of results is a sample, not the whole market, so say so.
-3. Compare those requirements with the student's current skills.
+3. Compare those requirements with the student's current skills. If currentSkills is an empty array, treat the student as a
+   complete beginner: say they have no listed skills yet under existing strengths and start the roadmap from the fundamentals.
 4. Build a practical roadmap with exactly the number of weeks requested.
 
 Rules:

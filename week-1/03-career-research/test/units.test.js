@@ -5,11 +5,17 @@ import { validateCareerRequest } from "../src/validate.js";
 import { extractFinalText } from "../src/extract.js";
 import { createSearchTool, summariseSearches, findUrls } from "../src/search.js";
 import { addEvidenceNotes } from "../src/careerService.js";
+import { SYSTEM_PROMPT } from "../src/agent.js";
 
 test("validation accepts an empty skills array and defaults to 4 weeks", () => {
   const { value } = validateCareerRequest({ targetRole: "AI Engineer", currentSkills: [], experienceLevel: "Fresher", location: "Pune" });
   assert.deepEqual(value.currentSkills, []);
   assert.equal(value.weeksAvailable, 4);
+});
+
+test("system prompt says an empty currentSkills array means a beginner", () => {
+  assert.match(SYSTEM_PROMPT, /currentSkills is an empty array/);
+  assert.match(SYSTEM_PROMPT, /complete beginner/);
 });
 
 test("validation trims and de-duplicates skills", () => {

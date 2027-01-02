@@ -23,23 +23,28 @@ Missing concepts: <concepts missing or misunderstood, or "None">
 Improved answer: <a concise model answer suitable for the difficulty>
 Follow-up: <exactly one follow-up interview question>`;
 
+// Stops user text from opening or closing our data tags early.
+export function fence(text) {
+  return String(text).replace(/<\s*\/?\s*(question|candidate_answer|reference_answer)\s*>/gi, "[tag removed]");
+}
+
 export function buildEvaluationMessages({ topic, difficulty, question, candidateAnswer, referenceAnswer }) {
-  let body = `Topic: ${topic}
-Difficulty: ${difficulty}
+  let body = `Topic: ${fence(topic)}
+Difficulty: ${fence(difficulty)}
 
 <question>
-${question}
+${fence(question)}
 </question>
 
 <candidate_answer>
-${candidateAnswer}
+${fence(candidateAnswer)}
 </candidate_answer>`;
 
   if (referenceAnswer) {
     body += `
 
 <reference_answer>
-${referenceAnswer}
+${fence(referenceAnswer)}
 </reference_answer>
 Use the reference answer as the expected content when judging completeness. Do not reveal that a reference was provided.`;
   }

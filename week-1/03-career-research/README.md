@@ -12,7 +12,7 @@ cp .env.example .env
 
 | Variable | Purpose |
 | --- | --- |
-| `GOOGLE_API_KEY` | Gemini API key |
+| `GEMINI_API_KEY` | Gemini API key |
 | `GEMINI_MODEL` | Model id, e.g. `gemini-3.5-flash-lite` |
 | `TAVILY_API_KEY` | Tavily search API key |
 | `PORT` | Optional, defaults to 3003 |
@@ -34,13 +34,14 @@ src/
   agent.js          system prompt, user message builder, buildCareerAgent({ model, tavily })
   extract.js        final AI message extraction
   careerService.js  runs the agent and adds evidence notes
-  llm.js            ChatGoogleGenerativeAI and TavilySearch from env
+  llm.js            ChatGoogle and TavilySearch from env
   app.js            createApp({ agent })
   server.js         loads .env and listens
 test/
   scriptedModel.js  fake chat model that replays AIMessages (used by the tests)
   app.test.js       endpoint tests
-  units.test.js     validation, extraction and search tool tests
+  units.test.js     validation, extraction, search tool and system prompt tests
+  chatGoogle.test.js real ChatGoogle + createAgent with a stubbed fetch (no network)
 ```
 
 ## Endpoint
@@ -50,7 +51,7 @@ test/
 | Field | Type | Rules |
 | --- | --- | --- |
 | `targetRole` | string | required, non-blank |
-| `currentSkills` | string[] | required array, may be empty; each entry a non-blank string |
+| `currentSkills` | string[] | required array, may be empty (the system prompt tells the agent an empty array means a complete beginner); each entry a non-blank string |
 | `experienceLevel` | string | required, non-blank |
 | `location` | string | required, non-blank |
 | `weeksAvailable` | integer | optional bonus, 1 to 12, default 4 |
@@ -75,7 +76,8 @@ Errors:
 
 | Status | When | Body |
 | --- | --- | --- |
-| 400 | missing/blank fields, `currentSkills` not an array of strings, bad `weeksAvailable`, invalid JSON | `{"error":"Invalid request","details":[...]}` |
+| 400 | missing/blank fields, `currentSkills` not an array of strings, bad `weeksAvailable` | `{"error":"Invalid request","details":[...]}` |
+| 400 | body is not valid JSON | `{"error":"Request body must be valid JSON"}` |
 | 502 | agent throws, or the run ends without a final text answer | `{"error":"AI service failed to produce an analysis"}` |
 
 ## What the LLM does vs what the code enforces
@@ -93,7 +95,9 @@ LLM (agent):
 
 ## Test plan
 
-Automated (`npm test`): 17 tests. The endpoint tests run the real `createAgent` loop with a scripted model, so the real tool wrapper executes. They cover the 200 shape, that tool traffic is hidden, tool logging, the profile and `weeksAvailable` reaching the agent, search failure disclosure, no-search disclosure, flagged unknown links, 400 cases and three 502 cases.
+Automated (`npm test`): 20 tests. The endpoint tests run the real `createAgent` loop with a scripted model, so the real tool wrapper executes. They cover the 200 shape, that tool traffic is hidden, tool logging, the profile and `weeksAvailable` reaching the agent, search failure disclosure, no-search disclosure, flagged unknown links, 400 cases and three 502 cases. A unit test checks the system prompt says an empty `currentSkills` array means a complete beginner. `chatGoogle.test.js` builds the real `ChatGoogle` model with a dummy key, runs `createAgent` with `fetch` stubbed, and checks the request that would go to Gemini contains the tool declaration and no `exclusiveMinimum`/`exclusiveMaximum`.
+
+Saved evidence: [`docs/test-output.txt`](docs/test-output.txt) is the full `npm test` output. These are offline tests with a fake model; they are not live Gemini responses.
 
 Terminal logs during a live run look like:
 

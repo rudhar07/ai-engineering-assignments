@@ -12,7 +12,7 @@ cp .env.example .env
 
 | Variable | Purpose |
 | --- | --- |
-| `GOOGLE_API_KEY` | Gemini API key |
+| `GEMINI_API_KEY` | Gemini API key |
 | `GEMINI_MODEL` | Model id, e.g. `gemini-3.5-flash-lite` |
 | `TAVILY_API_KEY` | Tavily search API key |
 | `PORT` | Optional, defaults to 3006 |
@@ -37,7 +37,7 @@ src/
   extract.js      final AI message extraction
   chatService.js  agent.invoke, empty answer check, unverified link note
   validate.js     prompt validation
-  llm.js          ChatGoogleGenerativeAI and TavilySearch from env
+  llm.js          ChatGoogle and TavilySearch from env
   app.js          createApp({ agent })
   server.js       loads .env and listens
 test/
@@ -45,6 +45,7 @@ test/
   catalog.test.js   business rules
   tools.test.js     tool invoke, logging, Zod validation, Tavily wrapper
   app.test.js       endpoint tests through the real agent loop
+  chatGoogle.test.js real ChatGoogle + createAgent with a stubbed fetch (no network)
 ```
 
 ## Tools
@@ -86,7 +87,9 @@ Errors:
 
 | Status | When | Body |
 | --- | --- | --- |
-| 400 | missing/blank/non-string/too long prompt, invalid JSON | `{"error":"prompt must be a non-empty string"}` |
+| 400 | missing/blank/non-string prompt | `{"error":"prompt must be a non-empty string"}` |
+| 400 | prompt over 1000 characters | `{"error":"prompt must be at most 1000 characters"}` |
+| 400 | body is not valid JSON | `{"error":"Request body must be valid JSON"}` |
 | 502 | agent throws or ends without a final text answer | `{"error":"AI service failed to answer"}` |
 
 ## What the LLM does vs what the code enforces
@@ -104,7 +107,9 @@ LLM (agent):
 
 ## Test plan
 
-Automated (`npm test`): 22 tests. Catalogue tests cover exact/partial/ambiguous/unknown names, zero stock, the inclusive price boundary (60,000 vs 59,999), RAM filters on accessories, unknown category, bundle totals and no mutation. Tool tests cover outputs, logging, Zod rejections, the Tavily wrapper, and that no tool schema uses `exclusiveMinimum` (Gemini rejects it). Endpoint tests run the real agent loop: internal lookup with no web search, the recommendation filter, a comparison using both a store tool and Tavily, a fabricated link being flagged, a multi-step bundle request, a direct answer with no tool calls, 400 cases and two 502 cases.
+Automated (`npm test`): 24 tests. Catalogue tests cover exact/partial/ambiguous/unknown names, zero stock, the inclusive price boundary (60,000 vs 59,999), RAM filters on accessories, unknown category, bundle totals and no mutation. Tool tests cover outputs, logging, Zod rejections, the Tavily wrapper, and that no tool schema uses `exclusiveMinimum` (Gemini rejects it). Endpoint tests run the real agent loop: internal lookup with no web search, the recommendation filter, a comparison using both a store tool and Tavily, a fabricated link being flagged, a multi-step bundle request, a direct answer with no tool calls, 400 cases and two 502 cases. `chatGoogle.test.js` builds the real `ChatGoogle` model with a dummy key, runs `createAgent` with `fetch` stubbed, and checks the request that would go to Gemini contains all five tool declarations and no `exclusiveMinimum`/`exclusiveMaximum`.
+
+Saved evidence: [`docs/test-output.txt`](docs/test-output.txt) is the full `npm test` output. These are offline tests with a fake model; they are not live Gemini responses.
 
 Terminal logs during a live run look like:
 

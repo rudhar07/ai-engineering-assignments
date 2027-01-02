@@ -1,0 +1,27 @@
+
+> 02-interview-evaluator@1.0.0 test
+> node --test test/*.test.js
+
+✔ 200: returns the model text inside the response field (12.416584ms)
+✔ 200: handles content returned as an array of parts (1.316875ms)
+✔ 200: instructions and candidate answer go in separate messages (1.086625ms)
+✔ 200: optional reference answer is passed in its own block (bonus) (0.879708ms)
+✔ 400: whitespace-only candidate answer never reaches the model (0.849209ms)
+✔ 400: all missing fields are reported (0.687208ms)
+✔ 400: non-string reference answer is rejected (0.592541ms)
+LLM call failed: quota exceeded
+✔ 502: model throws (0.629583ms)
+LLM returned an empty answer
+✔ 502: model returns an empty message (0.7755ms)
+✔ extractText handles strings, part arrays and junk (0.298666ms)
+✔ validation trims values and keeps the optional reference answer (0.262833ms)
+✔ createChatModel refuses to start without an API key (0.383708ms)
+✔ a closing data tag inside user text cannot break out of its tag (0.201666ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 238.073958

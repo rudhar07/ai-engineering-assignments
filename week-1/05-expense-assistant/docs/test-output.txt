@@ -1,0 +1,35 @@
+
+> 05-expense-assistant@1.0.0 test
+> node --test test/*.test.js
+
+✔ 200: combined question uses two tools and returns only the final text (24.744167ms)
+✔ 200: proposed purchase is calculated by the tool, not the model (3.428458ms)
+✔ 200: unknown category comes back as not found (2.566166ms)
+✔ bonus: add_expense only writes when the request has allowChanges: true (4.071666ms)
+✔ 400: invalid prompts and allowChanges types never reach the agent (2.5745ms)
+Agent run failed: timeout
+✔ 502: agent throws (0.959708ms)
+Agent returned no final answer
+✔ 502: empty final answer (2.057292ms)
+✔ createChatModel returns ChatGoogle configured from env (0.577375ms)
+✔ createAgent + ChatGoogle.bindTools sends the real tools without exclusiveMinimum/Maximum (22.866458ms)
+✔ total matches the reference value (0.487ms)
+✔ category totals match the reference table (0.090958ms)
+✔ unknown category is reported as not found, not zero (0.050417ms)
+✔ breakdown groups by amount (not count) and finds the highest category (0.093625ms)
+✔ budget status: remaining 6,500 and INR 8,000 exceeds by 1,500 (0.058625ms)
+✔ edge cases: empty data and an already exceeded budget (0.035958ms)
+✔ store copies the starter data, so adds never mutate it (0.059208ms)
+✔ four required tools plus the bonus add_expense are registered with distinct names (0.824333ms)
+✔ each tool returns JSON from the business functions and logs its execution (3.785375ms)
+✔ Zod rejects bad tool arguments (0.722125ms)
+✔ add_expense refuses to write without explicit authorization (0.339ms)
+✔ tool schemas avoid keywords Gemini rejects (exclusiveMinimum/Maximum) (1.210208ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 375.733

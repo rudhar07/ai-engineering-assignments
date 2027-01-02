@@ -3,7 +3,7 @@ import { extractText } from "./extractText.js";
 
 export class UpstreamError extends Error {}
 
-// llm is any LangChain chat model (ChatGoogleGenerativeAI in production, a fake in tests).
+// llm is any LangChain chat model (ChatGoogle in production, a fake in tests).
 export async function evaluateAnswer(llm, input) {
   let message;
   try {

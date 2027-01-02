@@ -1,6 +1,6 @@
 # 02 - AI Interview Feedback System
 
-Express backend that evaluates a candidate's answer to a technical interview question. It uses LangChain's Gemini chat model (`ChatGoogleGenerativeAI` from `@langchain/google-genai`, same as in class) with a single `llm.invoke()` call. No agent, because this task only needs evaluation.
+Express backend that evaluates a candidate's answer to a technical interview question. It uses LangChain's Gemini chat model (`ChatGoogle` from `@langchain/google`, the same provider class used in the class notes; this repo pins `^0.2.23`, the class project used `^0.2.15`, both on the 0.2.x line) with a single `llm.invoke()` call. No agent, because this task only needs evaluation.
 
 ## Setup
 
@@ -12,7 +12,7 @@ cp .env.example .env
 
 | Variable | Purpose |
 | --- | --- |
-| `GOOGLE_API_KEY` | Your Gemini API key (never commit it) |
+| `GEMINI_API_KEY` | Your Gemini API key (never commit it) |
 | `GEMINI_MODEL` | Model id, e.g. `gemini-3.5-flash-lite` |
 | `PORT` | Optional, defaults to 3002 |
 
@@ -32,12 +32,12 @@ src/
   prompt.js       rubric and output format (system message) + tagged data (human message)
   extractText.js  pulls plain text out of an AIMessage (string or content parts)
   evaluator.js    llm.invoke() + empty-answer check
-  llm.js          creates the reusable ChatGoogleGenerativeAI model from env
+  llm.js          creates the reusable ChatGoogle model from env
   app.js          createApp({ llm })
   server.js       loads .env and listens
 test/
   app.test.js     endpoint tests with a fake llm
-  units.test.js   extractText, validation and config checks
+  units.test.js   extractText, validation, prompt tag fencing and config checks
 ```
 
 ## Endpoint
@@ -72,7 +72,8 @@ Errors:
 
 | Status | When | Body |
 | --- | --- | --- |
-| 400 | missing/blank/non-string field, invalid JSON | `{"error":"Invalid request","details":[...]}` |
+| 400 | missing/blank/non-string field | `{"error":"Invalid request","details":[...]}` |
+| 400 | body is not valid JSON | `{"error":"Request body must be valid JSON"}` |
 | 502 | model call throws or returns empty text | `{"error":"AI service failed to evaluate the answer"}` |
 
 ## What the LLM does vs what the code enforces
@@ -90,7 +91,9 @@ Scores are AI assessments and can vary slightly between runs. Temperature is set
 
 ## Test plan
 
-Automated (`npm test`): 12 tests. Covers the 200 shape, content-part extraction, separation of instructions from candidate text, the bonus reference answer, 400 for whitespace-only answer / missing fields / bad reference type, and 502 for a thrown error and an empty message.
+Automated (`npm test`): 13 tests. Covers the 200 shape, content-part extraction, separation of instructions from candidate text, the bonus reference answer, 400 for whitespace-only answer / missing fields / bad reference type, and 502 for a thrown error and an empty message. A prompt test checks that a literal `</candidate_answer>` (or other data tag) inside user text is replaced with `[tag removed]`, so it cannot close the data block early. The config test checks that `createChatModel` returns a `ChatGoogle` instance.
+
+Saved evidence: [`docs/test-output.txt`](docs/test-output.txt) is the full `npm test` output. These are offline tests with a fake model; they are not live Gemini responses.
 
 Live acceptance tests (run with a real key; screenshots to be added after running):
 
