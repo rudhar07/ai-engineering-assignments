@@ -1,0 +1,38 @@
+
+> test
+> node --test --test-concurrency=1 "tests/**/*.test.js"
+
+✔ deadline four days after today gives 5 inclusive days (0.2575ms)
+✔ deadline today gives 1 day, yesterday gives 0 (0.038125ms)
+✔ counting works across a month boundary (0.026625ms)
+✔ plan window rejects past deadlines and plans over 30 days (0.063834ms)
+✔ budget multiplies days by hours per day (0.234041ms)
+▶ POST /api/plans/preview
+  ✔ uses the saved goal for a 5 day, 7.5 hour plan and saves nothing (82.581417ms)
+  ✔ deadline today gives a one day plan (2.966333ms)
+  ✔ past deadline is rejected with 400 before the model is called (2.456834ms)
+  ✔ deadline more than 30 days away is rejected with 400 and no model call (1.995208ms)
+  ✔ regenerating twice still creates no StudyPlan documents (3.417083ms)
+  ✔ invalid ID gives 400 and unknown ID gives 404, no model call (2.803959ms)
+  ✔ empty model answer gives 502 (2.129791ms)
+LLM call failed: quota exceeded
+  ✔ provider error gives 502 (1.579875ms)
+Server error: Error connection lost
+  ✔ database failure gives 500 (0.994917ms)
+✔ POST /api/plans/preview (726.249708ms)
+▶ POST /api/plans/confirm
+  ✔ saves one AI plan with the approved text and does not call the model again (3.886917ms)
+  ✔ goal edited after preview gives 409 and saves nothing (11.180792ms)
+  ✔ blank text, oversized text or missing version gives 400 (3.141333ms)
+  ✔ unknown goal gives 404 on confirm (0.976042ms)
+  ✔ confirm re-checks the date rules against the database (2.04875ms)
+✔ POST /api/plans/confirm (21.390209ms)
+✔ a </goal> tag inside subject or topics cannot close the goal block early (0.894917ms)
+ℹ tests 20
+ℹ suites 2
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1399.05025

@@ -1,0 +1,35 @@
+
+> test
+> node --test --test-concurrency=1 "tests/**/*.test.js"
+
+▶ POST /api/practice/generate
+  ✔ generates 5 questions from the saved profile and persists the set (121.482083ms)
+  ✔ Beginner and Advanced profiles send different difficulty context (5.854875ms)
+  ✔ invalid count gives 400 and missing profile gives 404, no model call (7.139667ms)
+LLM call failed: network down
+  ✔ provider error gives 502 and creates no practice set (2.803791ms)
+  ✔ empty model output gives 502 and creates no practice set (2.226125ms)
+Server error: Error disk full
+  ✔ database error on save gives 500 (1.869834ms)
+✔ POST /api/practice/generate (774.0015ms)
+▶ POST /api/practice/review
+  ✔ saves the review and it is still returned by the history route later (5.162667ms)
+  ✔ an injection attempt stays inside the answer block and the rules stay in the system prompt (2.080458ms)
+  ✔ coding rubric sends the coding criteria (1.887208ms)
+  ✔ invalid input gives 400 and missing profile gives 404, no model call (3.630459ms)
+LLM call failed: timeout
+  ✔ provider error gives 502 and creates no review (1.614667ms)
+Server error: Error disk full
+  ✔ database error on save gives 500 (1.488708ms)
+✔ POST /api/practice/review (16.05875ms)
+✔ creates a valid profile and lists it (540.179875ms)
+✔ rejects bad profiles with 400 (8.261416ms)
+✔ reviews route gives 400 for a bad ID and 404 for an unknown profile (3.22125ms)
+ℹ tests 15
+ℹ suites 2
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2247.875417

@@ -2,7 +2,7 @@
 
 An instructor dashboard. The instructor saves a rubric, adds a synthetic submission (summary and optional code excerpt), asks the AI for a draft review, then edits and approves it. The AI draft and the approved text are stored separately, and only an explicit approve action changes a review's status.
 
-Stack: React + Vite client, Express 5 server, Mongoose, `@langchain/google-genai` (Gemini). Same folder layout as StudyPilot.
+Stack: React + Vite client, Express 5 server, Mongoose, `@langchain/google` (Gemini). Same folder layout as StudyPilot.
 
 ## Folder structure
 
@@ -29,7 +29,7 @@ client/
 
 ```bash
 cd server
-cp .env.example .env      # fill in MONGODB_URI and GOOGLE_API_KEY
+cp .env.example .env      # fill in MONGODB_URI and GEMINI_API_KEY
 npm install
 npm run seed              # optional
 npm run dev               # http://localhost:8008
@@ -39,7 +39,7 @@ npm install
 npm run dev               # http://localhost:5175 (proxies /api to 8008)
 ```
 
-Environment variables: `MONGODB_URI`, `GOOGLE_API_KEY`, `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `PORT`, `CLIENT_ORIGIN`.
+Environment variables: `MONGODB_URI`, `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `PORT`, `CLIENT_ORIGIN`.
 
 ## Data model and lifecycle
 
@@ -101,6 +101,8 @@ Uses `mongodb-memory-server` (real temporary MongoDB, first run downloads a bina
 
 Result of the last run: 12 tests, 12 passed, 0 failed.
 
+Saved evidence: [`docs/test-output.txt`](docs/test-output.txt) is the full `npm test` output from `server/`. These are offline tests with a fake model and an in-memory MongoDB; they are not live Gemini responses.
+
 | Test | Covers |
 | --- | --- |
 | create rubric + submission, list | 201s, status pending, rubric title populated, stored in DB |
@@ -128,7 +130,9 @@ Screenshots are to be added after running with a real Gemini key and MongoDB.
 4. Check that a new draft shows as `draft` and the submission stays `pending`.
 5. Edit the draft text and click Approve and release: the card shows the released text, the submission becomes `reviewed`, and `draftFeedback` in MongoDB is unchanged.
 6. Send the approve request again (for example with curl): 409.
-7. Use an unknown submission ID or delete a rubric: 404.
+7. Missing records give 404. The API has no delete route for rubrics or submissions, so:
+   - Unknown submission: `curl -s -i -X POST http://localhost:8008/api/submissions/64b000000000000000000000/reviews` returns 404 `{"error":"Submission not found"}`.
+   - Deleted rubric: create a throwaway rubric and a submission that uses it (through the UI or `POST /api/rubrics` and `POST /api/submissions`), then delete that rubric directly in MongoDB, for example in mongosh: `use project_reviewer` (the database in your `MONGODB_URI`) then `db.rubrics.deleteOne({ _id: ObjectId("<rubricId>") })` (or delete the document in Compass). Generating a draft for that submission (`POST /api/submissions/<submissionId>/reviews`) returns 404 `{"error":"Rubric for this submission not found"}` and the model is not called. The automated test "missing submission gives 404, missing rubric gives 404, bad ID gives 400, no model call" covers the same case by deleting the rubric with Mongoose.
 8. Refresh the page: drafts and approved feedback are still there.
 
 ## Limitations

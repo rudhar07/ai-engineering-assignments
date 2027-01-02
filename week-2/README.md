@@ -27,10 +27,10 @@ The tests use `node:test`, `supertest`, `mongodb-memory-server` (a real temporar
 
 | Assignment | Tests | Result |
 | --- | --- | --- |
-| 01 | 19 | all passing |
-| 02 | 14 | all passing |
+| 01 | 20 | all passing |
+| 02 | 15 | all passing |
 | 03 | 12 | all passing |
 
-All three clients build with `npm run build`. Live runs with a real Gemini key have not been done yet; screenshots will be added after that.
+Each assignment keeps the full output of its last `npm test` run in `<assignment>/docs/test-output.txt` (offline tests with a fake model, not live Gemini responses). All three clients build with `npm run build`. Live runs with a real Gemini key have not been done yet; screenshots will be added after that.
 
 All data used is synthetic. No real keys are committed; copy `.env.example` to `.env` locally.

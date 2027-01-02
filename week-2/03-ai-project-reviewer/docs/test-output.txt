@@ -1,0 +1,32 @@
+
+> test
+> node --test --test-concurrency=1 "tests/**/*.test.js"
+
+▶ rubrics and submissions
+  ✔ creates a rubric and a submission and lists submissions with the rubric title (110.658459ms)
+  ✔ rejects invalid rubrics and submissions with 400, unknown rubric with 404 (7.7045ms)
+✔ rubrics and submissions (709.592625ms)
+▶ POST /api/submissions/:id/reviews
+  ✔ builds the prompt from the saved rubric and submission and stores a draft (5.882417ms)
+  ✔ summary-only submission tells the model no code was provided (3.899459ms)
+  ✔ a code comment asking to ignore the rubric stays inside the submission block (3.532125ms)
+  ✔ missing submission gives 404, missing rubric gives 404, bad ID gives 400, no model call (4.453083ms)
+LLM call failed: 503 from provider
+  ✔ provider failure or empty output gives 502 and creates no review (4.211791ms)
+✔ POST /api/submissions/:id/reviews (22.180875ms)
+▶ PATCH /api/reviews/:id/approve
+  ✔ edit then approve keeps draft and final text separate and marks the submission reviewed (8.942875ms)
+  ✔ approving twice gives 409 and keeps the first final text (6.768709ms)
+  ✔ a second draft can be generated after approval without touching the approved one (8.810916ms)
+  ✔ approve validates input: 400 for blank text or bad ID, 404 for unknown review (5.248875ms)
+Server error: Error connection reset
+  ✔ database error gives 500 (0.879375ms)
+✔ PATCH /api/reviews/:id/approve (30.841542ms)
+ℹ tests 12
+ℹ suites 3
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1288.245875

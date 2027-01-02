@@ -171,4 +171,12 @@ describe("POST /api/practice/review", () => {
     await request(app).post("/api/practice/review").send({ profileId: profile.id, question, answer: "x" }).expect(502);
     assert.equal(await AnswerReview.countDocuments(), 0);
   });
+
+  test("database error on save gives 500", async (t) => {
+    useFakeModel("Verdict: Correct");
+    const profile = await seedProfile();
+    t.mock.method(AnswerReview, "create", () => Promise.reject(new Error("disk full")));
+    const res = await request(app).post("/api/practice/review").send({ profileId: profile.id, question, answer: "x" }).expect(500);
+    assert.equal(res.body.error, "Server or database error");
+  });
 });

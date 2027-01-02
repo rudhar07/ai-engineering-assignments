@@ -9,7 +9,7 @@
     "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\""
   },
   "dependencies": {
-    "@langchain/google-genai": "^2.3.8",
+    "@langchain/google": "^0.2.23",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^5.1.0",

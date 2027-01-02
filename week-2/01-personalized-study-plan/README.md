@@ -2,7 +2,7 @@
 
 Extension of the class StudyPilot app. A student picks a saved study goal, previews an AI study plan, optionally edits it, and saves it only when they are happy with it. Preview and regenerate never write to MongoDB.
 
-Stack: React + Vite client, Express 5 server, Mongoose, `@langchain/google-genai` (Gemini).
+Stack: React + Vite client, Express 5 server, Mongoose, `@langchain/google` (Gemini).
 
 ## Folder structure
 
@@ -36,7 +36,7 @@ Needs Node 20+ and a MongoDB database (local or Atlas).
 
 ```bash
 cd server
-cp .env.example .env      # fill in MONGODB_URI and GOOGLE_API_KEY
+cp .env.example .env      # fill in MONGODB_URI and GEMINI_API_KEY
 npm install
 npm run seed              # optional: React goal, deadline 4 days from today
 npm run dev               # http://localhost:8006
@@ -51,7 +51,7 @@ Environment variables (`server/.env`):
 | Name | Purpose |
 | --- | --- |
 | `MONGODB_URI` | MongoDB connection string |
-| `GOOGLE_API_KEY` | Gemini API key |
+| `GEMINI_API_KEY` | Gemini API key |
 | `GEMINI_MODEL` | model id, default `gemini-3.5-flash-lite` |
 | `PORT`, `CLIENT_ORIGIN` | server port and allowed CORS origin |
 
@@ -129,7 +129,9 @@ No API key or local MongoDB is needed. The tests use:
 - `mongodb-memory-server` for a real, temporary MongoDB, so persistence is checked with real Mongoose queries. The first run downloads a MongoDB binary.
 - A fake model injected with `setModel()` from `services/llm.service.js`. It records the messages it receives, so tests can check that the prompt was built from the DB record.
 
-Result of the last run: 19 tests, 19 passed, 0 failed.
+Result of the last run: 20 tests, 20 passed, 0 failed.
+
+Saved evidence: [`docs/test-output.txt`](docs/test-output.txt) is the full `npm test` output from `server/`. These are offline tests with a fake model and an in-memory MongoDB; they are not live Gemini responses.
 
 | Test | Covers |
 | --- | --- |
@@ -147,6 +149,7 @@ Result of the last run: 19 tests, 19 passed, 0 failed.
 | confirm validation | blank text, 50,001 chars, missing goalVersion, bad ID all 400 |
 | confirm unknown goal | 404 |
 | confirm re-checks dates | past deadline on confirm gives 400 |
+| prompt tag fencing | a `</goal>` (or `<goal>`) inside subject or topics becomes `[tag removed]`, so the goal block has exactly one opening and one closing tag |
 
 The client was checked with `npm run build` (compiles without errors).
 
@@ -157,7 +160,17 @@ Screenshots are to be added after running with a real Gemini key and MongoDB.
 1. Seed or create the React goal (Hooks, Routing, Redux, deadline 4 days from today, 1.5 h/day, Beginner). Preview: expect 5 days, 7.5 hours, a Day 1 to Day 5 plan with practice and revision. Check the `studyplans` collection is still empty.
 2. Click Regenerate: a new draft appears, still no document in `studyplans`.
 3. Edit the draft and click Save this plan: one document with `source: "ai"` and the edited text.
-4. Preview again, then edit the goal on the Goals page, then try to save: expect the 409 message asking for a new preview.
+4. Stale preview (409). The Plans page keeps the draft only while it is on screen, so switching to the Goals page in the same tab would discard it. Use two tabs, or curl:
+   - Two tabs: in tab A open http://localhost:5173, go to Plans, select the React goal and click Preview; leave the draft on screen. Open a second tab B at http://localhost:5173, go to Goals, click Edit on the same goal, change Hours per day (for example 1.5 to 2) and click Save changes. Back in tab A (do not refresh), click Save this plan: expect the 409 message asking for a new preview, and no new document in `studyplans`.
+   - curl (server on 8006, replace `<goalId>` with the goal's `_id` from `GET /api/goals`):
+     ```bash
+     curl -s -X POST http://localhost:8006/api/plans/preview -H "Content-Type: application/json" -d '{"goalId":"<goalId>"}'
+     # copy goalVersion from the response, then change the goal so its updatedAt moves on:
+     curl -s -X PATCH http://localhost:8006/api/goals/<goalId> -H "Content-Type: application/json" -d '{"hoursPerDay":2}'
+     # confirm with the old goalVersion: expect HTTP 409
+     curl -s -i -X POST http://localhost:8006/api/plans/confirm -H "Content-Type: application/json" \
+       -d '{"goalId":"<goalId>","goalVersion":"<goalVersion from the preview>","generatedPlan":"Day 1: test"}'
+     ```
 5. Set a goal deadline to today: a one-day plan. Set it to yesterday or 40 days ahead: a 400 error, no draft.
 6. Switch the selected goal while a draft is shown: the draft is cleared.
 7. Stop MongoDB or use a wrong API key: the UI shows the 500 or 502 message.
